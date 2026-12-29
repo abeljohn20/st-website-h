@@ -1,0 +1,57 @@
+/* The dots hero (dots-hero.js draws it into .hero-bg). */
+.ho-canvas{position:absolute;left:0;top:0}
+@media (prefers-reduced-motion:no-preference){.ho-fade{animation:hoFade 1s ease both}}
+@keyframes hoFade{from{opacity:0}}
+/* the picture runs behind the text, so the text is darker than elsewhere */
+.hero.ho-2 h1 span{color:#5C5C5C}
+.hero.ho-2 .hero-sub{color:var(--ink)}
+/* version H: the text sits higher, and there is room between the chat bar and the product window for the runner */
+.hero.ho-2>.frame{padding-top:60px}
+.hero.ho-2 .demo-stage{margin-top:clamp(170px,26vh,260px)}
+@media (max-width:700px){.hero.ho-2>.frame{padding-top:44px}.hero.ho-2 .demo-stage{margin-top:170px}}
+
+/* ---------- version H: the chat bar as liquid glass, alive at rest ----------
+   Glass: clear, barely frosted (the user asked for less frost and sharper edges): what is behind it (the runner's head)
+   shows through almost sharp; a crisp dark hairline edge with a bright rim just inside it, and a tight shadow. At rest, not only when clicked into: the light laps round the border, the
+   glow breathes, a sheen crosses the glass every few seconds and the sparkle twinkles. Clicked into, all of it is
+   stronger. Reduced motion: the glass stays, nothing moves. */
+.hero.ho-2 .prompt{height:60px;padding:0 9px 0 16px;gap:10px;border-radius:14px;border:1px solid rgba(20,20,20,.2);
+background:linear-gradient(105deg,rgba(255,255,255,0) 43%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 57%) 220% 0/260% 100% no-repeat,linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.22));
+-webkit-backdrop-filter:blur(2.5px) saturate(1.5);backdrop-filter:blur(2.5px) saturate(1.5);
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1.5px 0 1px #FFFFFF,inset 0 -6px 10px -8px rgba(20,20,20,.12),0 1px 2px rgba(20,20,20,.10),0 8px 18px -10px rgba(20,20,20,.30)}
+.hero.ho-2 .prompt:focus-within{border-color:rgba(20,20,20,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1.5px 0 1px #FFFFFF,inset 0 -6px 10px -8px rgba(20,20,20,.12),0 0 0 3px rgba(20,20,20,.07),0 10px 22px -10px rgba(20,20,20,.36)}
+.hero.ho-2 .prompt input::placeholder{color:#7C7A7A}
+.hero.ho-2 .prompt button{width:42px;height:42px;border-radius:9px;background:linear-gradient(180deg,#2C2C2C,#141414);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 10px -4px rgba(20,20,20,.5)}
+.hero.ho-2 .prompt::before{opacity:.6}
+/* the glow is cut away under the bar, so it does not show through the glass as a grey smear */
+.hero.ho-2 .prompt::after{opacity:.3;padding:16px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hero.ho-2 .prompt:focus-within::before{opacity:1}
+.hero.ho-2 .prompt:focus-within::after{opacity:.6}
+.prompt-spark{flex:none;display:grid;place-items:center;width:18px;height:18px;color:var(--ink)}
+.prompt-spark path{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+.hero.ho-2 .prompt{animation:glassSheen 5.5s cubic-bezier(.4,0,.2,1) 1.2s infinite}
+.hero.ho-2 .prompt::before{animation:promptLap 5s linear infinite}
+.hero.ho-2 .prompt::after{animation:promptLap 5s linear infinite,glassBreathe 4s ease-in-out infinite}
+.hero.ho-2 .prompt:focus-within::before{animation:promptLap 3.2s linear infinite}
+.hero.ho-2 .prompt:focus-within::after{animation:promptLap 3.2s linear infinite}
+.prompt-spark .s1{animation:sparkTwinkle 2.6s ease-in-out infinite}
+.prompt-spark .s2{animation:sparkTwinkle 2.6s ease-in-out -1.3s infinite}
+.hero.ho-2 .prompt.is-typing .prompt-spark .s1,.hero.ho-2 .prompt.is-typing .prompt-spark .s2{animation-duration:1.1s}
+}
+@keyframes glassSheen{0%,55%{background-position:220% 0,0 0}85%,100%{background-position:-120% 0,0 0}}
+@keyframes glassBreathe{0%,100%{opacity:.18}50%{opacity:.4}}
+@keyframes sparkTwinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.55) rotate(45deg);opacity:.45}}
+
+/* ---------- version H: the hero text comes in on load ----------
+   The headline's two lines, then the subtext, each rises a little, sharpens from a blur and fades in; then the
+   chat bar opens out from its middle; one after the other, while the dots fly in behind. Reduced motion: everything is simply there. */
+@media (prefers-reduced-motion:no-preference){
+.hero.ho-2 h1{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) .1s both}
+.hero.ho-2 h1 span{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) .28s both}
+.hero.ho-2 .hero-sub{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) .5s both}
+.hero.ho-2 .prompt{animation:barIn .9s cubic-bezier(.2,.7,.2,1) .72s both,glassSheen 5.5s cubic-bezier(.4,0,.2,1) 2.2s infinite}
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+/* the chat bar opens out from its middle. It must not be moved or scaled: dots-hero.js measures where it is to place the runner */
+@keyframes barIn{from{opacity:0;clip-path:inset(0 46% round 14px)}to{opacity:1;clip-path:inset(-40px round 14px)}}
